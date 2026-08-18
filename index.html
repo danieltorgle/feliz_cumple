@@ -136,24 +136,6 @@
     to{ opacity:1; transform:translateY(0); }
   }
 
-  .skip-btn{
-    position:absolute;
-    top:22px; right:22px;
-    z-index:60;
-    background:transparent;
-    border:1px solid rgba(99,57,77,.14);
-    color:var(--ink);
-    font-family:'Poppins',sans-serif;
-    font-size:.7rem;
-    letter-spacing:.1em;
-    padding:8px 14px;
-    border-radius:20px;
-    cursor:pointer;
-    opacity:.7;
-    transition:.25s;
-  }
-  .skip-btn:hover{ opacity:1; background:rgba(255,255,255,.08); }
-
   .intro-caption.fade-out{
     animation:none;
     opacity:0;
@@ -210,7 +192,6 @@
     transform:scale(.82) translateY(12px);
     transition:opacity .5s ease .65s, transform .5s ease .65s;
   }
-  .intro.opened .skip-btn{opacity:0; pointer-events:none; transition:opacity .25s ease;}
 
   @keyframes btnPulse{
     0%,100%{ box-shadow:0 12px 30px -8px rgba(217,109,151,.45); }
@@ -648,7 +629,6 @@
     z-index:2;
   }
   .photo-frame .icon{ font-size:1.8rem; opacity:.8; }
-  .photo-frame .hint{ font-size:.7rem; letter-spacing:.02em; opacity:.75; max-width:180px; }
 
   .page-caption{
     margin-top:12px;
@@ -866,21 +846,6 @@
     100%{opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--petal-scale)) rotate(var(--petal-rotate));}
   }
 
-  .music-control{margin-top:38px; position:relative; z-index:1;}
-  .music-btn{
-    border:1px solid rgba(128,85,108,.18);
-    border-radius:999px;
-    padding:13px 21px;
-    color:var(--ink);
-    background:rgba(255,255,255,.62);
-    font:500 .85rem 'Poppins',sans-serif;
-    cursor:pointer;
-    box-shadow:0 12px 28px -22px rgba(89,47,67,.6);
-    transition:transform .25s ease, background .25s ease;
-  }
-  .music-btn:hover{transform:translateY(-2px); background:#fffafd;}
-  .music-status{min-height:20px; margin-top:10px; font-size:.73rem; color:#876074;}
-
   /* ============ FOOTER ============ */
   .footer{
     background:linear-gradient(160deg, #f7dce7, #e6dbe6);
@@ -936,11 +901,54 @@
 
   @media (max-width:640px){
     .book-section{padding:68px 4vw 54px;}
-    .page{padding:22px 16px;}
-    .book{aspect-ratio:4/5.55;}
-    .book-wrap{width:96vw;}
-    .book-nav{gap:20px; margin-top:26px;}
-    .nav-btn{width:52px; height:52px; font-size:1.3rem;}
+    .book-wrap{width:94vw;}
+    .book{
+      flex-direction:column;
+      aspect-ratio:3/4.7;
+      border-radius:20px;
+    }
+    .page{
+      width:100%;
+      height:50%;
+      padding:22px 20px;
+    }
+    .page.left{
+      border-radius:20px 20px 0 0;
+      box-shadow:inset 0 -16px 26px -20px rgba(99,57,77,.28);
+    }
+    .page.right{
+      border-radius:0 0 20px 20px;
+      box-shadow:inset 0 16px 26px -20px rgba(99,57,77,.28);
+    }
+    .spine{
+      left:0; right:0; top:50%; bottom:auto;
+      width:auto; height:12px;
+      transform:translateY(-50%);
+      background:linear-gradient(180deg, rgba(99,57,77,.32), rgba(99,57,77,0) 40%, rgba(99,57,77,0) 60%, rgba(99,57,77,.32));
+    }
+    .flip{
+      top:auto; bottom:0; left:0; right:auto;
+      width:100%; height:50%;
+      transform-origin:top center;
+    }
+    .flip .face{
+      border-radius:0 0 20px 20px;
+      padding:22px 20px;
+    }
+    .flip .face.back{
+      transform:rotateX(180deg);
+      border-radius:20px 20px 0 0;
+      box-shadow:inset 0 -16px 26px -20px rgba(99,57,77,.28);
+    }
+    .flip.turning{ transform:rotateX(-180deg); }
+    .photo-frame{ border-radius:12px; }
+    .photo-frame img{ border-radius:12px; }
+    .photo-frame .icon{ font-size:1.5rem; }
+    .page-text{ font-size:1rem; line-height:1.5; }
+    .page-eyebrow{ margin-bottom:8px; }
+    .book-nav{gap:20px; margin-top:24px;}
+    .nav-btn{width:50px; height:50px; font-size:1.25rem;}
+    .swipe-hint{ margin-top:20px; font-size:.66rem; }
     .details-section{padding:68px 7vw;}
     .open-when-section{padding:68px 7vw;}
     .letters-grid{grid-template-columns:1fr;}
@@ -966,7 +974,6 @@
 
   <!-- ============ INTRO: CARTA + FLORES ============ -->
   <div class="intro" id="intro">
-    <button class="skip-btn" id="skipIntro">saltar ›</button>
     <p class="intro-caption" id="introCaption">Antes de empezar… quiero que sepas que te amo 💌</p>
     <div class="envelope-wrap">
       <div class="envelope" id="envelope">
@@ -1014,7 +1021,6 @@
         <div class="page right" id="rightStatic">
           <div class="photo-frame" id="rightPhotoStatic">
             <div class="icon">📷</div>
-            <div class="hint">Sube img1.jpg junto a este archivo</div>
             <img id="rightImg" src="img1.jpg" alt="Nuestra primera foto juntos" onerror="this.style.display='none'" onload="this.style.display='block'">
           </div>
           <div class="page-caption" id="rightCaptionStatic"></div>
@@ -1024,7 +1030,6 @@
           <div class="face front">
             <div class="photo-frame">
               <div class="icon">📷</div>
-              <div class="hint">Sube img1.jpg junto a este archivo</div>
               <img id="flipImg" src="img1.jpg" alt="Nuestra primera foto juntos" onerror="this.style.display='none'" onload="this.style.display='block'">
             </div>
           </div>
@@ -1081,7 +1086,6 @@
         <span class="letter-card-message">No hay un solo día en que no agradezca tenerte. Te elijo hoy, mañana y en todos nuestros futuros.</span>
       </button>
     </div>
-   
   </section>
 
   <!-- ============ FOOTER ============ -->
@@ -1104,7 +1108,6 @@
   const intro = document.getElementById('intro');
   const envelope = document.getElementById('envelope');
   const flowerField = document.getElementById('flowerField');
-  const skipIntro = document.getElementById('skipIntro');
   const openLetter = document.getElementById('openLetter');
   const introCaption = document.getElementById('introCaption');
   const postTitle = document.getElementById('postTitle');
@@ -1225,7 +1228,6 @@
     setTimeout(hideIntro, 5000);
   });
 
-  skipIntro.addEventListener('click', hideIntro);
 
   // ---------- Cascada vertical: deletrea "TE AMO" y "FELIZ CUMPLEAÑOS" ----------
   const cascade = document.getElementById('cascade');
@@ -1337,8 +1339,6 @@
       if(event.animationName === 'cardTap') card.classList.remove('tapped');
     });
   });
-
- 
 
   // ---------- Mensaje secreto: mantener presionado o tocar ----------
   const secretWrap = document.getElementById('secretWrap');
